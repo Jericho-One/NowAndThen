@@ -20,3 +20,13 @@
 
 # Generated files
 *.bin
+
+# Android / Gradle
+build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+.cxx/
+captures/
