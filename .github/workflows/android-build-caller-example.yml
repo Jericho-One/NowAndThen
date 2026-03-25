@@ -1,0 +1,35 @@
+# Example: How to call the reusable Android build workflow from any repo.
+# Copy this file into your repo's .github/workflows/ directory and adjust as needed.
+#
+# Minimal setup — just set the module-path and point to the reusable workflow.
+
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # allows manual trigger from GitHub UI
+
+jobs:
+  build:
+    uses: jericho-one/nowandthen/.github/workflows/android-build.yml@main
+    with:
+      module-path: "app"           # your Gradle module (default: "app")
+      # java-version: "17"        # JDK version (default: "17")
+      # build-type: "debug"       # "debug" or "release" (default: "debug")
+      # run-tests: true           # run unit tests first (default: true)
+      # artifact-retention-days: 14
+
+  # --- Optional: release build with signing ---
+  # build-release:
+  #   uses: jericho-one/nowandthen/.github/workflows/android-build.yml@main
+  #   with:
+  #     module-path: "app"
+  #     build-type: "release"
+  #   secrets:
+  #     KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+  #     KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+  #     KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+  #     KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
